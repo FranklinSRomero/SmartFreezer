@@ -1,0 +1,15 @@
+TELEGRAM_BOT_COMMANDS: list[dict[str, str]] = [
+    {"command": "start", "description": "Ver ayuda rápida"},
+    {"command": "help", "description": "Ver ejemplos y comandos"},
+    {"command": "auth", "description": "Autorizar este chat"},
+    {"command": "agregar", "description": "Iniciar un registro nuevo"},
+    {"command": "inventario", "description": "Ver inventario actual"},
+    {"command": "estado", "description": "Ver si hay un registro en curso"},
+    {"command": "borradores", "description": "Ver borradores pendientes"},
+    {"command": "recordatorios", "description": "Ver próximos recordatorios"},
+    {"command": "vence", "description": "Ver próximos vencimientos"},
+    {"command": "vence_hoy", "description": "Ver qué vence hoy"},
+    {"command": "vence_semana", "description": "Ver qué vence esta semana"},
+    {"command": "recomendar", "description": "Recibir sugerencias de comida"},
+    {"command": "cancelar", "description": "Cancelar el borrador actual"},
+]
