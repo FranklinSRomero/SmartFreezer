@@ -1,4 +1,4 @@
-.PHONY: install lint test run alembic-up podman-db-up podman-db-down podman-db-logs
+.PHONY: install lint test run alembic-up db-up db-down db-logs
 
 install:
 	pip install -e .[dev]
@@ -15,8 +15,9 @@ run:
 alembic-up:
 	alembic upgrade head
 
-podman-db-up:
-	podman run -d \
+db-up:
+	@echo "Using $$(command -v podman || echo docker)"; \
+	$$(command -v podman || echo docker) run -d \
 		--name smartfreezer-db \
 		-e POSTGRES_USER=smartfreezer \
 		-e POSTGRES_PASSWORD=smartfreezer \
@@ -24,8 +25,8 @@ podman-db-up:
 		-p 5432:5432 \
 		postgres:16
 
-podman-db-down:
-	podman rm -f smartfreezer-db
+db-down:
+	$$(command -v podman || echo docker) rm -f smartfreezer-db
 
-podman-db-logs:
-	podman logs -f smartfreezer-db
+db-logs:
+	$$(command -v podman || echo docker) logs -f smartfreezer-db

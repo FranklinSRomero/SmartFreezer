@@ -138,7 +138,7 @@ Some recent production-facing decisions in this repo are worth calling out expli
 - Slow turns now expose progress.
   The Telegram router uses temporary progress messages for text and audio processing, and recommendation generation can stream partial text by editing a single Telegram message.
 
-For a longer write-up of design decisions and reusable patterns, see [docs/bot-design.md](/var/home/steven/dev/frank/smartfreezer/docs/bot-design.md).
+For a longer write-up of design decisions and reusable patterns, see [docs/bot-design.md](docs/bot-design.md).
 
 ## Configuration
 
@@ -176,7 +176,7 @@ Notes:
 
 ## Local Development
 
-This repository is set up to work with Podman Compose and a containerized PostgreSQL instance.
+This repository is set up to work with Docker Compose (or Podman Compose) and a containerized PostgreSQL instance.
 
 Install:
 
@@ -187,13 +187,13 @@ make install
 Start the stack:
 
 ```bash
-podman compose up --build
+docker compose up --build
 ```
 
 Apply migrations from another shell:
 
 ```bash
-podman compose exec api alembic upgrade head
+docker compose exec api alembic upgrade head
 ```
 
 Healthcheck:
@@ -205,22 +205,22 @@ curl http://localhost:8000/health
 Stop the stack:
 
 ```bash
-podman compose down
+docker compose down
 ```
 
 Fallback if you prefer running only PostgreSQL in a container and the API locally:
 
 ```bash
-make podman-db-up
+make db-up
 alembic upgrade head
 make run
 ```
 
-## Podman Notes
+## Docker / Podman Notes
 
 - In Compose, the API connects to PostgreSQL at `db:5432`.
 - For the fallback local API workflow, point `DATABASE_URL` and `SYNC_DATABASE_URL` to `localhost:5432`.
-- The bind mount in [docker-compose.yml](/var/home/steven/dev/frank/smartfreezer/docker-compose.yml) uses `:Z` for Podman SELinux compatibility.
+- The bind mount in `docker-compose.yml` uses `:Z` for Podman SELinux compatibility (remove `:Z` for plain Docker).
 - The Compose command intentionally runs without `--reload` so the app does not restart repeatedly inside the container.
 - `ENABLE_DEV_ROUTES=true` exposes inspection endpoints such as `/drafts`, `/inventory/lots`, `/reminders`, and `/recommendations/preview`. Set it to `false` outside local/admin use.
 
